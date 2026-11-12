@@ -93,6 +93,7 @@ A desktop app is not a web page. A web version of the same app keeps Tab and `:f
 
 ## Packaging
 
+- [ ] `npm run install:app` builds the app, quits a running copy, replaces it in `/Applications` and opens it. Run it after every finished change, so the change can be checked by hand in the installed app before deploy and release.
 - [ ] Ad hoc signing at least (`"identity": "-"`). An unsigned app gets no notifications on macOS.
 - [ ] Native binaries shipped in dependencies (e.g. `ffmpeg-static`) are unpacked from `app.asar` and resolved under `app.asar.unpacked`.
 - [ ] The preload script only requires `electron`, `events`, `timers` and `url` (the renderer sandbox). Node work goes to the main process over IPC.
