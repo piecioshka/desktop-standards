@@ -55,7 +55,7 @@ Settings are a separate view with its own route, not a modal. Every app has the 
 
 ### About
 
-- [ ] **Version** from `package.json` (`app.getVersion()`).
+- [ ] **Version** from `package.json` (`app.getVersion()`), shown with a `v` prefix (`v0.1.0`), the same as in the top bar.
 - [ ] **Build**: short commit hash and commit date, `0bd0b23 (2026-11-12 16:31)`, in local time.
 - [ ] The packaged app reads the build from a `build-info.json` file written before packaging (`predist` script); a development run asks `git log -1`.
 
@@ -63,7 +63,7 @@ Settings are a separate view with its own route, not a modal. Every app has the 
 
 - [ ] Hidden title bar (`titleBarStyle: 'hidden'`) with `trafficLightPosition` centered vertically in the top bar.
 - [ ] The top bar is **40 px** high and identical on **every** page, subpages included.
-- [ ] The app version is always visible in the top bar, **right after the app name, on the left** (e.g. `Acme 0.1.0`, muted text), never among the actions on the right.
+- [ ] The app version is always visible in the top bar, **right after the app name, on the left** always with a `v` prefix (e.g. `Acme v0.1.0`, muted text), never among the actions on the right.
 - [ ] The logo in the top bar is the only `h1`; page titles are `h2`.
 - [ ] Cards in one row align their headers and action buttons on the same line; controls share one height.
 - [ ] Side panels never scroll horizontally: long text is cut with an ellipsis (`min-width: 0` + `text-overflow: ellipsis`) or wraps. `<fieldset>` needs `min-inline-size: 0`.
