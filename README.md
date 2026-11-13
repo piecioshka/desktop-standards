@@ -106,6 +106,8 @@ A desktop app is not a web page. A web version of the same app keeps Tab and `:f
 - [ ] Badges, each on its own line: CI, release workflow, version (`github/v/release` for public repos with releases, static for private ones), platforms (linking to `#requirements-`), framework, app-specific ones, MIT license in green. No tooling badges (test runner, linter, TypeScript).
 - [ ] Screenshots showing the app as it looks today, refreshed with every UI change.
 - [ ] Screenshots use made-up data only: an isolated `userData` in `tmp/`, stubbed IPC, sample photos. Never real files, paths, logins or emails.
+- [ ] Screenshots live in `docs/screenshots/<view>.png` (themed variants `<view>-light.png` / `<view>-dark.png`), never in `screenshots/`, `assets/`, `docs/images/` or the repository root.
+- [ ] A banner at `docs/banner.png`: 2560×1280 (2× of the 1280×640 GitHub social preview), under 1 MB.
 - [ ] A required `Requirements 💻` section.
 - [ ] `Installation 📦` with an `Opening on macOS` subsection (Gatekeeper and `xattr -dr com.apple.quarantine`).
 - [ ] Download links point to `releases/latest` with a description of the files, never to a file name with a version number (it breaks with the next release).
@@ -116,6 +118,7 @@ A desktop app is not a web page. A web version of the same app keeps Tab and `:f
 - [ ] Video or GIF shows the window with its system frame (traffic lights, rounded corners, shadow); `capturePage()` captures neither, so draw them in the composition.
 - [ ] A visible cursor travels to each control with easing (`sendInputEvent` `mouseMove` for `:hover` states).
 - [ ] The data in the demo makes sense for the app.
+- [ ] The recording lives at `docs/demo.gif` (or `docs/demo.mp4`) with the poster at `docs/demo-poster.png`.
 - [ ] A static poster cut from the fullest frame links to the GIF.
 
 ## License
