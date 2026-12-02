@@ -63,6 +63,7 @@ Settings are a separate view with its own route, not a modal. Every app has the 
 
 - [ ] Hidden title bar (`titleBarStyle: 'hidden'`) with `trafficLightPosition` centered vertically in the top bar.
 - [ ] The top bar is **40 px** high and identical on **every** page, subpages included.
+- [ ] The app icon (the same one as the Dock icon, not a generic placeholder) sits in the top bar **right before the app name**, about 20 px, decorative (`alt=""`), inside the `h1` with the name.
 - [ ] The app version is always visible in the top bar, **right after the app name, on the left** always with a `v` prefix (e.g. `Acme v0.1.0`, muted text), never among the actions on the right.
 - [ ] Everything in the top bar is centered vertically: logo, app name, version, navigation and actions share one middle line (`align-items: center`, never `baseline`). An end-to-end test checks that each element's vertical center is within 1 px of the bar's middle.
 - [ ] The logo in the top bar is the only `h1`; page titles are `h2`.
