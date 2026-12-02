@@ -74,6 +74,8 @@ Settings are a separate view with its own route, not a modal. Every app has the 
 
 A desktop app is not a web page. A web version of the same app keeps Tab and `:focus-visible` for accessibility.
 
+- [ ] **⌘,** opens the app's settings view from anywhere in the app (also as the "Settings…" item with that accelerator in the app menu).
+- [ ] **?** (outside text fields) opens a shortcuts cheat sheet: a native `<dialog>` opened with `showModal()` that lists every shortcut of the app; Esc closes it and returns focus. This is the one allowed modal.
 - [ ] **Tab** does not move between controls (a global `keydown` listener with `preventDefault` for Tab).
 - [ ] No focus rings after a click (`outline: none` on `:focus` and `:focus-visible`); text fields and selects show focus with their border color.
 - [ ] Dates use ISO format only: `YYYY-MM-DD`, `YYYY-MM-DD HH:mm` (24 h). No `toLocaleDateString`.
