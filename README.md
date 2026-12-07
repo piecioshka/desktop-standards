@@ -56,8 +56,9 @@ Settings are a separate view with its own route, not a modal. Every app has the 
 ### About
 
 - [ ] **Version** from `package.json` (`app.getVersion()`), shown with a `v` prefix (`v0.1.0`), the same as in the top bar.
-- [ ] **Build**: short commit hash and commit date, `0bd0b23 (2026-11-12 16:31)`, in local time.
+- [ ] **Build**: short commit hash and commit date, `0bd0b23 (2026-11-12 16:31)`, in local time. The hash alone is not enough: the date tells at a glance how old the installed build is. Without git (a source archive) only the hash, or `unknown`.
 - [ ] The packaged app reads the build from a `build-info.json` file written before packaging (`predist` script); a development run asks `git log -1`.
+- [ ] Tauri: `build.rs` asks git and passes the hash and the commit time (Unix seconds, `git log -1 --format=%ct`) to the app with `cargo:rustc-env`; the backend returns both, the page formats the date in local time.
 
 ## Window and Top Bar
 
