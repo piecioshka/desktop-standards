@@ -16,6 +16,7 @@ If you're missing answers to questions like:
 ## Table of Contents
 
 - [Settings](#settings)
+  - [Open at login](#open-at-login)
   - [Data](#data)
   - [Uninstall](#uninstall)
   - [About](#about)
@@ -29,7 +30,17 @@ If you're missing answers to questions like:
 
 ## Settings
 
-Settings are a separate view with its own route, not a modal. Every app has the three sections below, in this order, at the bottom of the settings view.
+Settings are a separate view with its own route, not a modal. Every app has the three sections [Data](#data), [Uninstall](#uninstall) and [About](#about), in this order, at the bottom of the settings view. An app that can start with the system has the [Open at login](#open-at-login) option above them.
+
+### Open at login
+
+- [ ] The option is called **Open at login** (Polish UI: **Uruchamiaj przy logowaniu**), never "Launch at login", "Start at login", "Autostart" or "Start with the system", and with no explanation in parentheses. It is a checkbox in a **General** section (Polish: **Ogólne**) of the settings, above Data.
+- [ ] A menu bar app (no window of its own, only a tray icon) turns it on at its first launch and leaves a marker in the data folder, so turning it off sticks. An app with a main window keeps it off until the user turns it on.
+- [ ] The checkbox shows what the system reports (`app.getLoginItemSettings().openAtLogin`, Tauri: `plugin-autostart` `isEnabled()`), read again when the window gets the focus, because the user can also turn it off in System Settings > General > Login Items.
+- [ ] Works only in the packaged app (`app.isPackaged`): a development run would register Electron's own bundle. There the checkbox is disabled with a note (_"Available only in the installed app."_) and the main process refuses to change anything.
+- [ ] Every app that can start with the system lets the user turn it off. Registering at every start without the option is not allowed.
+- [ ] Uninstall turns it off, so no login item is left pointing at a deleted app.
+- [ ] An e2e test checks that a development run shows the checkbox disabled and never calls `setLoginItemSettings`.
 
 ### Data
 
@@ -49,6 +60,7 @@ Settings are a separate view with its own route, not a modal. Every app has the 
 - [ ] One sentence that says what goes away (e.g. _"Moves the app with its data, settings and caches to the Trash, in one dated folder, and quits."_).
 - [ ] A red, outlined **Uninstall…** button with a native confirmation dialog (`dialog.showMessageBox`, Cancel as the default button).
 - [ ] Every place from the [Data](#data) list is moved to the Trash (`shell.trashItem`), gathered in **one dated folder**, so the Trash shows a single item.
+- [ ] [Open at login](#open-at-login) is turned off before the files go.
 - [ ] The app quits right after. Chromium writes into `userData` once more while quitting, so a detached process removes what reappears after the app exits.
 - [ ] Works only in the packaged app (`app.isPackaged`); a development run refuses.
 - [ ] With an isolated data folder (tests, screenshots) the system locations of the real install are never touched.
